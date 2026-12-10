@@ -35,3 +35,7 @@ compile_commands.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Per-user editor folders (named after the OS account)
+Content/Developers/
+Content/Collections/
