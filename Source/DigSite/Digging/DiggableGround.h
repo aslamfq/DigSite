@@ -55,7 +55,7 @@ public:
 	FOnCellsDug OnCellsDug;
 
 protected:
-	virtual void BeginPlay() override;
+	virtual void PostInitializeComponents() override;
 
 	/** Number of cells along X, Y and Z (Z is depth). */
 	UPROPERTY(EditAnywhere, Category = "Digging", meta = (ClampMin = "1", ClampMax = "64"))

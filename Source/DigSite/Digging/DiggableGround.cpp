@@ -49,11 +49,12 @@ void ADiggableGround::OnConstruction(const FTransform& Transform)
 	BuildGrid();
 }
 
-void ADiggableGround::BeginPlay()
+void ADiggableGround::PostInitializeComponents()
 {
-	Super::BeginPlay();
+	Super::PostInitializeComponents();
 
-	// Start every round with a full grid, whatever state the editor left it in.
+	// Level-loaded actors skip OnConstruction at runtime, so build the grid state here.
+	// This runs before initial overlaps and BeginPlay, so no dig can be undone by it.
 	BuildGrid();
 }
 
@@ -96,7 +97,7 @@ void ADiggableGround::BuildGrid()
 
 int32 ADiggableGround::DigCellsInBox(const FTransform& BoxTransform, const FVector& BoxExtent, int32 MaxCells)
 {
-	if (MaxCells <= 0 || RemainingCellCount == 0)
+	if (MaxCells <= 0 || RemainingCellCount == 0 || CellAlive.Num() != GetTotalCellCount())
 	{
 		return 0;
 	}
