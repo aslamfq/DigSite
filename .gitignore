@@ -1,0 +1,37 @@
+# Unreal Engine generated folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE and project files (regenerate from the .uproject)
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.xcworkspace
+*.xcodeproj
+compile_commands.json
+.ignore
+
+# Build products
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+*.ipa
+*.apk
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
